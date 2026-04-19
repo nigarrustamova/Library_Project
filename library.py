@@ -21,7 +21,7 @@ def is_classic(book):
     else:
         return False
 
-book1 = create_book("O Alquimista", "1988", "quest")
+book1 = create_book("O Alquimista", 1988, "Paulo Coelho","quest")
 
 print(is_classic(book1))
 
@@ -42,6 +42,68 @@ def all_genres():
     for book in library:
         genre.add(book['genre'])
     return genre
+
+classic_books = [book['title'] for book in library if book['year'] < 1950]
+authors = [book['author'] for book in library]
+
+def book_iterator(genre_filter=None):
+    for book in library:
+        if genre_filter is None or book['genre'] == genre_filter:
+            yield book
+
+import json
+
+def save_library(filename='file.json'):
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(library, file, ensure_ascii=False, indent=4)
+
+try:
+    with open('file.json', 'r', encoding="utf-8") as file:
+        library = json.load(file)
+except FileNotFoundError:
+    print("No existing file found.")
+
+import os
+import sys
+import math
+import datetime
+from datetime import timedelta
+
+now = datetime.datetime.now()
+print(f"Current date and time: {now}")
+
+week_later = now + timedelta(days=7)
+print(week_later)
+
+class Book:
+    def __init__(self, title, year, author, genre, is_read):
+        self.title = title
+        self.year = year
+        self.author = author
+        self.genre = genre
+        self.is_read = is_read
+
+    def mark_read(self):
+        self.is_read = True
+
+    def is_classic(self):
+        return self.year < 1950
+
+book1 = Book("O Alquimista", 1988, "Paulo Coelho","quest", True)
+
+
+class Ebook(Book):
+    def __init__(self, title, year, author, genre, is_read, filesize):
+        super().__init__(title, year, author, genre, is_read)
+        self.filesize = filesize
+
+class AudioBook(Book):
+    def __init__(self, title, year, author, genre, is_read, narrator, duration):
+        super().__init__(title, year, author, genre, is_read)
+        self.narrator = narrator
+        self.duration = duration
+
+
 
 
 
